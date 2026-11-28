@@ -10,6 +10,8 @@ public record SalesMetricResponse(
         String currency,
         long ordersCount,
         BigDecimal totalAmount,
+        long paidOrdersCount,
+        BigDecimal paidTotalAmount,
         Instant updatedAt) {
 
     public static SalesMetricResponse from(SalesMetric metric) {
@@ -18,6 +20,8 @@ public record SalesMetricResponse(
                 metric.getId().getCurrency(),
                 metric.getOrdersCount(),
                 metric.getTotalAmount(),
+                metric.getPaidOrdersCount(),
+                metric.getPaidTotalAmount(),
                 metric.getUpdatedAt());
     }
 }

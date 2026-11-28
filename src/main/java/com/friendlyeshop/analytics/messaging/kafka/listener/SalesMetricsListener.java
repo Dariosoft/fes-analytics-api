@@ -14,6 +14,10 @@ public class SalesMetricsListener {
 
     private static final String ORDER_PLACED = "order.placed";
 
+    private static final String ORDER_PAID = "order.paid";
+
+    private static final String ORDER_CANCELLED = "order.cancelled";
+
     private static final Logger LOG = LoggerFactory.getLogger(SalesMetricsListener.class);
 
     private final OrderEventCodec orderEventCodec;
@@ -34,17 +38,33 @@ public class SalesMetricsListener {
             LOG.warn("Skipping sales metrics event: {}", exception.getMessage());
             return;
         }
-        if (!ORDER_PLACED.equals(event.eventType())) {
-            LOG.warn("Ignoring unsupported event type {} for sales metrics", event.eventType());
-            return;
+        switch (event.eventType()) {
+            case ORDER_PLACED -> recordOrderPlaced(event);
+            case ORDER_PAID -> recordOrderPaid(event);
+            case ORDER_CANCELLED -> LOG.debug(
+                    "Order cancelled event {} has no metric change", event.eventId());
+            default -> LOG.warn(
+                    "Ignoring unsupported event type {} for sales metrics", event.eventType());
         }
+    }
+
+    private void recordOrderPlaced(OrderEventEnvelope event) {
         if (event.total() == null || event.currency() == null) {
             LOG.warn("Skipping order.placed event {} without total or currency", event.eventId());
             return;
         }
-        boolean recorded = metricsService.recordOrderPlaced(event);
-        if (!recorded) {
+        if (!metricsService.recordOrderPlaced(event)) {
             LOG.debug("Ignoring duplicate metrics event {}", event.eventId());
+        }
+    }
+
+    private void recordOrderPaid(OrderEventEnvelope event) {
+        if (event.total() == null || event.currency() == null) {
+            LOG.warn("Skipping order.paid event {} without total or currency", event.eventId());
+            return;
+        }
+        if (!metricsService.recordOrderPaid(event)) {
+            LOG.debug("Ignoring duplicate paid metrics event {}", event.eventId());
         }
     }
 }
