@@ -37,7 +37,9 @@ class MetricsControllerTest {
                 .andExpect(jsonPath("$[0].tenantId").value(TENANT_ID.toString()))
                 .andExpect(jsonPath("$[0].currency").value("EUR"))
                 .andExpect(jsonPath("$[0].ordersCount").value(3))
-                .andExpect(jsonPath("$[0].totalAmount").exists());
+                .andExpect(jsonPath("$[0].totalAmount").exists())
+                .andExpect(jsonPath("$[0].paidOrdersCount").value(2))
+                .andExpect(jsonPath("$[0].paidTotalAmount").value(25.00));
     }
 
     @Test
@@ -51,6 +53,8 @@ class MetricsControllerTest {
         metric.setId(new SalesMetric.SalesMetricId(TENANT_ID, "EUR"));
         metric.setOrdersCount(3);
         metric.setTotalAmount(new BigDecimal("37.50"));
+        metric.setPaidOrdersCount(2);
+        metric.setPaidTotalAmount(new BigDecimal("25.00"));
         metric.setUpdatedAt(Instant.parse("2026-01-02T03:04:05Z"));
         return metric;
     }

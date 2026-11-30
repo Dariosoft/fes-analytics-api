@@ -24,6 +24,20 @@ public interface SalesMetricsRepository extends JpaRepository<SalesMetric, Sales
                   @Param("currency") String currency,
                   @Param("total") BigDecimal total);
 
+    @Modifying
+    @Query(value = """
+            INSERT INTO sales_metrics
+                (tenant_id, currency, paid_orders_count, paid_total_amount, updated_at)
+            VALUES (:tenantId, :currency, 1, :total, NOW())
+            ON CONFLICT (tenant_id, currency) DO UPDATE
+            SET paid_orders_count = sales_metrics.paid_orders_count + 1,
+                paid_total_amount = sales_metrics.paid_total_amount + EXCLUDED.paid_total_amount,
+                updated_at = NOW()
+            """, nativeQuery = true)
+    int incrementPaid(@Param("tenantId") UUID tenantId,
+                      @Param("currency") String currency,
+                      @Param("total") BigDecimal total);
+
     @Query("SELECT metric FROM SalesMetric metric WHERE metric.id.tenantId = :tenantId "
             + "ORDER BY metric.id.currency ASC")
     List<SalesMetric> findByTenantIdOrderByCurrencyAsc(@Param("tenantId") UUID tenantId);

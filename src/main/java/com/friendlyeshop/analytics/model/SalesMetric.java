@@ -31,6 +31,12 @@ public class SalesMetric {
     @Column(name = "total_amount", nullable = false, precision = 19, scale = 2)
     private BigDecimal totalAmount;
 
+    @Column(name = "paid_orders_count", nullable = false)
+    private long paidOrdersCount;
+
+    @Column(name = "paid_total_amount", nullable = false, precision = 19, scale = 2)
+    private BigDecimal paidTotalAmount;
+
     @Column(name = "updated_at", nullable = false)
     private Instant updatedAt;
 

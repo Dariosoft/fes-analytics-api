@@ -72,6 +72,37 @@ class SalesMetricsListenerTest {
     }
 
     @Test
+    void recordsOrderPaidEvent() {
+        OrderEventEnvelope event = envelope("order.paid", new BigDecimal("12.50"), "EUR");
+        when(orderEventCodec.decode(PAYLOAD)).thenReturn(event);
+        when(metricsService.recordOrderPaid(event)).thenReturn(true);
+
+        listener.onOrderEvent(PAYLOAD);
+
+        verify(metricsService).recordOrderPaid(event);
+    }
+
+    @Test
+    void ignoresOrderPaidWithoutTotalOrCurrency() {
+        when(orderEventCodec.decode(PAYLOAD)).thenReturn(envelope("order.paid", null, "EUR"));
+
+        listener.onOrderEvent(PAYLOAD);
+
+        verify(metricsService, never()).recordOrderPaid(any());
+    }
+
+    @Test
+    void ignoresOrderCancelledWithoutMetrics() {
+        OrderEventEnvelope event = envelope("order.cancelled", new BigDecimal("12.50"), "EUR");
+        when(orderEventCodec.decode(PAYLOAD)).thenReturn(event);
+
+        listener.onOrderEvent(PAYLOAD);
+
+        verify(metricsService, never()).recordOrderPlaced(any());
+        verify(metricsService, never()).recordOrderPaid(any());
+    }
+
+    @Test
     void keepsOffsetWhenEventWasAlreadyCounted() {
         OrderEventEnvelope event = envelope("order.placed", new BigDecimal("12.50"), "EUR");
         when(orderEventCodec.decode(PAYLOAD)).thenReturn(event);

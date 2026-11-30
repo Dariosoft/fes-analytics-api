@@ -34,6 +34,16 @@ public class MetricsService {
         return true;
     }
 
+    @Transactional
+    public boolean recordOrderPaid(OrderEventEnvelope event) {
+        int inserted = processedEventRepository.insertIfAbsent(event.eventId(), CONSUMER_GROUP);
+        if (inserted == 0) {
+            return false;
+        }
+        salesMetricsRepository.incrementPaid(event.tenantId(), event.currency(), event.total());
+        return true;
+    }
+
     @Transactional(readOnly = true)
     public List<SalesMetric> findMetrics(UUID tenantId) {
         return salesMetricsRepository.findByTenantIdOrderByCurrencyAsc(tenantId);

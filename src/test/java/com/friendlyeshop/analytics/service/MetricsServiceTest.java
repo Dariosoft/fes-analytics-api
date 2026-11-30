@@ -67,6 +67,24 @@ class MetricsServiceTest {
     }
 
     @Test
+    void incrementsPaidMetricsWhenEventIsNew() {
+        OrderEventEnvelope event = envelope();
+        when(processedEventRepository.insertIfAbsent(EVENT_ID, "analytics.metrics")).thenReturn(1);
+
+        assertThat(metricsService.recordOrderPaid(event)).isTrue();
+        verify(salesMetricsRepository).incrementPaid(TENANT_ID, "EUR", new BigDecimal("12.50"));
+    }
+
+    @Test
+    void skipsPaidMetricsWhenEventWasAlreadyProcessed() {
+        OrderEventEnvelope event = envelope();
+        when(processedEventRepository.insertIfAbsent(EVENT_ID, "analytics.metrics")).thenReturn(0);
+
+        assertThat(metricsService.recordOrderPaid(event)).isFalse();
+        verify(salesMetricsRepository, never()).incrementPaid(any(), any(), any());
+    }
+
+    @Test
     void findsMetricsByTenant() {
         List<SalesMetric> metrics = List.of(new SalesMetric());
         when(salesMetricsRepository.findByTenantIdOrderByCurrencyAsc(TENANT_ID)).thenReturn(metrics);

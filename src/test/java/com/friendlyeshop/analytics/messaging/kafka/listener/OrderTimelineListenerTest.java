@@ -74,10 +74,36 @@ class OrderTimelineListenerTest {
                 .isInstanceOf(IllegalStateException.class);
     }
 
+    @Test
+    void projectsOrderPaidEvent() {
+        OrderEventEnvelope event = envelope("order.paid");
+        when(orderEventCodec.decode(PAYLOAD)).thenReturn(event);
+        when(timelineService.project(event)).thenReturn(true);
+
+        listener.onOrderEvent(PAYLOAD);
+
+        verify(timelineService).project(event);
+    }
+
+    @Test
+    void projectsOrderCancelledEvent() {
+        OrderEventEnvelope event = envelope("order.cancelled");
+        when(orderEventCodec.decode(PAYLOAD)).thenReturn(event);
+        when(timelineService.project(event)).thenReturn(true);
+
+        listener.onOrderEvent(PAYLOAD);
+
+        verify(timelineService).project(event);
+    }
+
     private static OrderEventEnvelope envelope() {
+        return envelope("order.placed");
+    }
+
+    private static OrderEventEnvelope envelope(String eventType) {
         return new OrderEventEnvelope(
                 UUID.fromString("11111111-1111-1111-1111-111111111111"),
-                "order.placed",
+                eventType,
                 Instant.parse("2026-01-02T03:04:05Z"),
                 UUID.fromString("22222222-2222-2222-2222-222222222222"),
                 UUID.fromString("33333333-3333-3333-3333-333333333333"),
