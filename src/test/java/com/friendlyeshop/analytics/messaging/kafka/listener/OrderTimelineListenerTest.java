@@ -8,7 +8,7 @@ import static org.mockito.Mockito.when;
 
 import com.friendlyeshop.analytics.exception.InvalidOrderEventException;
 import com.friendlyeshop.analytics.messaging.kafka.codec.OrderEventCodec;
-import com.friendlyeshop.analytics.messaging.kafka.model.OrderEventEnvelope;
+import com.friendlyeshop.analytics.messaging.kafka.model.dto.OrderEventEnvelope;
 import com.friendlyeshop.analytics.service.TimelineService;
 import java.math.BigDecimal;
 import java.time.Instant;

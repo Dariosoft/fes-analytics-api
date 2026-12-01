@@ -1,6 +1,6 @@
 package com.friendlyeshop.analytics.service;
 
-import com.friendlyeshop.analytics.messaging.kafka.model.OrderEventEnvelope;
+import com.friendlyeshop.analytics.messaging.kafka.model.dto.OrderEventEnvelope;
 import com.friendlyeshop.analytics.model.SalesMetric;
 import com.friendlyeshop.analytics.repository.ProcessedEventRepository;
 import com.friendlyeshop.analytics.repository.SalesMetricsRepository;

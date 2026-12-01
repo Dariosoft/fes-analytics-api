@@ -1,7 +1,7 @@
 package com.friendlyeshop.analytics.messaging.kafka.codec;
 
 import com.friendlyeshop.analytics.exception.InvalidOrderEventException;
-import com.friendlyeshop.analytics.messaging.kafka.model.OrderEventEnvelope;
+import com.friendlyeshop.analytics.messaging.kafka.model.dto.OrderEventEnvelope;
 import java.math.BigDecimal;
 import java.time.Instant;
 import java.time.format.DateTimeParseException;

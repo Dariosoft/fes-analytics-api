@@ -1,4 +1,4 @@
-package com.friendlyeshop.analytics.messaging.kafka.model;
+package com.friendlyeshop.analytics.messaging.kafka.model.dto;
 
 import java.math.BigDecimal;
 import java.time.Instant;

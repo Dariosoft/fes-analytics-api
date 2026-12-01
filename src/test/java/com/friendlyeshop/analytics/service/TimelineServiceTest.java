@@ -5,7 +5,7 @@ import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
-import com.friendlyeshop.analytics.messaging.kafka.model.OrderEventEnvelope;
+import com.friendlyeshop.analytics.messaging.kafka.model.dto.OrderEventEnvelope;
 import com.friendlyeshop.analytics.model.OrderTimelineEntry;
 import com.friendlyeshop.analytics.repository.OrderTimelineRepository;
 import java.math.BigDecimal;
